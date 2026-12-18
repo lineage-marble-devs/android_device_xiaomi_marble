@@ -10,7 +10,7 @@ import /vendor/etc/init/hw/init.batterysecret.rc
 on fs
     mkdir /mnt/vendor/persist/haptics 0755 system system
     mkdir /mnt/vendor/persist/audio 0755 system system
-    mkdir /mnt/vendor/persist/qca6490/ 0700 system system
+    mkdir /mnt/vendor/persist/wlan 0700 system system
 
 on boot
     # modem
