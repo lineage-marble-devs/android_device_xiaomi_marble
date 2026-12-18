@@ -233,3 +233,14 @@ vendor.usb.use_gadget_hal=1
 
 # WiFi
 wifi.aware.interface=wifi-aware0
+
+# Display
+vendor.display.idle_time=0
+vendor.display.override_doze_mode=1
+
+# Fingerprint
+persist.vendor.fingerprint.type=side
+persist.vendor.fingerprint.sensor_location=1080|920|210|local:4630946370515662721,1080|920|210|local:4630946480857061761
+
+# System properties
+ro.product.property_source_order=odm,vendor,product,system_ext,system
