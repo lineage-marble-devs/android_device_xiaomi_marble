@@ -244,9 +244,6 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
-# Light
-$(call soong_config_set,xiaomi_sm8450_sensor_notifier,extension_lib,//device/xiaomi/marble:libsensor-notifier-ext-light)
-
 # Media
 PRODUCT_PACKAGES += \
     init.qti.media.rc \
