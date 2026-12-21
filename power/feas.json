@@ -1,0 +1,13 @@
+{
+    "MaxFps": 120,
+    "MaxLevel": 11,
+    "LatePct": 50,
+    "RescueHoldMs": 4,
+    "TouchCeilingLevel": 2,
+    "TouchBoostMs": 120,
+    "BudgetPct": {
+        "Standard": 77,
+        "Performance": 70,
+        "Battery": 82
+    }
+}

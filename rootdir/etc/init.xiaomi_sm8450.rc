@@ -78,6 +78,34 @@ on boot
     chown system system /sys/devices/virtual/touch/touch_dev/bump_sample_rate
     chmod 0660 /sys/devices/virtual/touch/touch_dev/bump_sample_rate
 
+    # FEAS reflex plane
+    chown root system /sys/kernel/feas/enable
+    chown root system /sys/kernel/feas/active_uid
+    chown root system /sys/kernel/feas/mode_budget_pct
+    chown root system /sys/kernel/feas/max_fps
+    chown root system /sys/kernel/feas/target_fps
+    chown root system /sys/kernel/feas/max_level
+    chown root system /sys/kernel/feas/late_pct
+    chown root system /sys/kernel/feas/rescue_hold_ms
+    chown root system /sys/kernel/feas/touch_ceiling_level
+    chown root system /sys/kernel/feas/touch_boost_ms
+    chown root system /sys/kernel/feas/tracking
+    chown root system /sys/kernel/feas/touch_boost
+    chown root system /sys/kernel/feas/status
+    chmod 0660 /sys/kernel/feas/enable
+    chmod 0660 /sys/kernel/feas/active_uid
+    chmod 0660 /sys/kernel/feas/mode_budget_pct
+    chmod 0660 /sys/kernel/feas/max_fps
+    chmod 0660 /sys/kernel/feas/target_fps
+    chmod 0660 /sys/kernel/feas/max_level
+    chmod 0660 /sys/kernel/feas/late_pct
+    chmod 0660 /sys/kernel/feas/rescue_hold_ms
+    chmod 0660 /sys/kernel/feas/touch_ceiling_level
+    chmod 0660 /sys/kernel/feas/touch_boost_ms
+    chmod 0440 /sys/kernel/feas/tracking
+    chmod 0220 /sys/kernel/feas/touch_boost
+    chmod 0440 /sys/kernel/feas/status
+
 on post-fs-data
     # Create folder of camera
     mkdir /data/vendor/camera/offlinelog 0777 cameraserver audio
@@ -187,3 +215,7 @@ on property:persist.vendor.ssr.restart_level=ALL_ENABLE
 # Disable WLAN SSR recovery
 on property:persist.vendor.ssr.restart_level=ALL_DISABLE
     write /sys/kernel/cnss/recovery 0
+
+# Revoke the producer before system_server republishes the foreground session.
+on property:init.svc.zygote=restarting
+    setprop vendor.powerhal.feas.seq 0

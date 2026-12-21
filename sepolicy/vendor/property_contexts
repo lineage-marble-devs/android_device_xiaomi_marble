@@ -10,6 +10,10 @@ ro.vendor.oem.meid u:object_r:vendor_deviceid_prop:s0
 ro.vendor.oem.psno u:object_r:vendor_sno_prop:s0
 ro.vendor.oem.sno u:object_r:vendor_sno_prop:s0
 
+# FEAS
+persist.vendor.feas. u:object_r:vendor_power_prop:s0
+vendor.powerhal.feas.seq u:object_r:vendor_feas_prop:s0 exact uint
+
 # Fingerprint
 persist.vendor.fingerprint. u:object_r:vendor_fp_prop:s0
 persist.vendor.fpc. u:object_r:vendor_fp_prop:s0

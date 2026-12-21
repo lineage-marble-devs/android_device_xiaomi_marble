@@ -589,4 +589,9 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>MwqemAdapter</instance>
         </interface>
     </hal>
+    <hal format="aidl">
+        <name>vendor.lineage.framepolicy</name>
+        <version>1</version>
+        <fqname>IFramePolicy/default</fqname>
+    </hal>
 </manifest>

@@ -4,6 +4,9 @@ type stmvl53l5_device, dev_type;
 # Display
 type vendor_displayfeature_device, dev_type;
 
+# FEAS
+type vendor_feas_device, dev_type, mlstrustedobject;
+
 # Fingerprint
 type vendor_fingerprint_device, dev_type;
 

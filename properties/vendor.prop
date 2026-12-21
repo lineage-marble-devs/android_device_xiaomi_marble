@@ -193,7 +193,9 @@ debug.stagefright.c2inputsurface=-1
 ro.vendor.extension_library=libqti-perfd-client.so
 
 # Power
+persist.vendor.feas.enable=true
 vendor.powerhal.disp.idle_support=false
+vendor.powerhal.feas.seq=0
 vendor.powerhal.interaction.max=5000
 vendor.powerhal.interaction.min=120
 vendor.powerhal.interaction.offset=0

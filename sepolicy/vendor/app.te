@@ -1,2 +1,6 @@
 get_prop({ appdomain -isolated_app_all }, vendor_fp_prop)
 get_prop({ appdomain -isolated_app_all }, vendor_payment_security_prop)
+get_prop({ appdomain -isolated_app_all }, vendor_feas_prop)
+
+allow { appdomain -isolated_app_all -ephemeral_app } vendor_feas_device:chr_file { getattr open read write ioctl };
+allowxperm { appdomain -isolated_app_all -ephemeral_app } vendor_feas_device:chr_file ioctl { 0x4601 0x4602 };

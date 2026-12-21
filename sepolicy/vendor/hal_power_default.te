@@ -1,2 +1,7 @@
+# Allow PowerHAL FeasController to manage /sys/kernel/feas/* and active UID prop
+allow hal_power_default vendor_sysfs_feas:dir r_dir_perms;
+allow hal_power_default vendor_sysfs_feas:file rw_file_perms;
+set_prop(hal_power_default, vendor_feas_prop)
+
 # Tell the thermal HAL whether the screen is on
 set_prop(hal_power_default, vendor_thermal_prop)
