@@ -1,0 +1,15 @@
+{
+    "MaxFps": 120,
+    "BudgetPct": {
+        "Standard": 77,
+        "Performance": 70,
+        "Battery": 82
+    },
+    "Kernel": {
+        "big_min_khz": 1440000,
+        "late_pct": 50,
+        "rescue_hold_ms": 4,
+        "touch_prime_min_khz": 2476800,
+        "touch_boost_ms": 120
+    }
+}
