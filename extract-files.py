@@ -17,6 +17,11 @@ from extract_utils.main import (
     ExtractUtilsModule,
 )
 
+# mi_thermald used to write the skin temperature here. Read the sensor on the
+# main board instead, padded to the same length.
+skin_temp_path = b'/sys/class/thermal/thermal_message/board_sensor_temp'
+board_temp_path = b'/dev/thermal/tz-by-name/////////////quiet_therm/temp'
+
 namespace_imports = [
     'device/xiaomi/marble',
     'hardware/qcom-caf/common/libqti-perfd-client',
@@ -121,9 +126,19 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup().replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     (
         'vendor/lib64/hw/com.qti.chi.override.so',
-        'vendor/lib64/libcamxcommonutils.so',
         'vendor/lib64/libmialgoengine.so',
-    ): blob_fixup().add_needed('libprocessgroup_shim.so'),
+    ): blob_fixup()
+        .add_needed('libprocessgroup_shim.so')
+        .binary_regex_replace(skin_temp_path, board_temp_path),
+    (
+        'vendor/lib64/camera/plugins/com.xiaomi.plugin.arcsoftsll.so',
+        'vendor/lib64/camera/plugins/com.xiaomi.plugin.miaiie.so',
+        'vendor/lib64/com.qualcomm.mcx.policy.mfl.so',
+        'vendor/lib64/hw/camera.qcom.so',
+    ): blob_fixup().binary_regex_replace(skin_temp_path, board_temp_path),
+    'vendor/lib64/libcamxcommonutils.so': blob_fixup().add_needed(
+        'libprocessgroup_shim.so'
+    ),
     'vendor/lib64/libcamximageformatutils.so': blob_fixup().replace_needed(
         'vendor.qti.hardware.display.config-V2-ndk_platform.so',
         'vendor.qti.hardware.display.config-V2-ndk.so',
