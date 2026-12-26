@@ -1,0 +1,106 @@
+{
+    "Sensors": [
+        {
+            "Name": "VIRTUAL-SKIN",
+            "Type": "SKIN",
+            "VirtualSensor": true,
+            "Formula": "WEIGHTED_AVG",
+            "Combination": ["battery", "pa_therm0", "pa_therm1", "quiet_therm", "charger_therm0", "wifi_therm", "cpu_therm"],
+            "Coefficient": ["0.177", "-0.035", "0.125", "0.529", "0.160", "-0.210", "0.186"],
+            "Offset": 1045,
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "SendCallback": false
+        },
+        {
+            "Name": "VIRTUAL-SKIN-CHARGE",
+            "Type": "UNKNOWN",
+            "Hidden": true,
+            "VirtualSensor": true,
+            "Formula": "WEIGHTED_AVG",
+            "Combination": ["VIRTUAL-SKIN"],
+            "Coefficient": ["1.0"],
+            "HotThreshold": ["NAN", 36.5, 37.5, 38.5, 40, 41, "NAN"],
+            "HotHysteresis": [0, 1.5, 1.0, 1.0, 1.5, 1, 0],
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "battery",
+                    "LimitInfo": [0, 2, 3, 4, 5, 6, 6]
+                }
+            ],
+            "LogLevel": 1
+        },
+        {
+            "Name": "VIRTUAL-SKIN-CHARGE-HOT",
+            "Type": "UNKNOWN",
+            "Hidden": true,
+            "VirtualSensor": true,
+            "Formula": "WEIGHTED_AVG",
+            "Combination": ["VIRTUAL-SKIN"],
+            "Coefficient": ["1.0"],
+            "HotThreshold": ["NAN", 41.8, 44, 45, "NAN", "NAN", "NAN"],
+            "HotHysteresis": [0, 0.8, 2.2, 1, 0, 0, 0],
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "battery",
+                    "LimitInfo": [0, 8, 11, 15, 15, 15, 15]
+                }
+            ],
+            "LogLevel": 1
+        },
+        {
+            "Name": "battery",
+            "Type": "BATTERY",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "pa_therm0",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "pa_therm1",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "quiet_therm",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "charger_therm0",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "wifi_therm",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "cpu_therm",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        }
+    ],
+    "CoolingDevices": [
+        {
+            "Name": "battery",
+            "Type": "BATTERY"
+        }
+    ]
+}

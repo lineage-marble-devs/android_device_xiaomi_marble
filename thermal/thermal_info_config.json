@@ -1,0 +1,250 @@
+{
+    "Sensors": [
+        {
+            "Name": "VIRTUAL-SKIN",
+            "Type": "SKIN",
+            "VirtualSensor": true,
+            "Formula": "WEIGHTED_AVG",
+            "Combination": ["battery", "pa_therm0", "pa_therm1", "quiet_therm", "charger_therm0", "wifi_therm", "cpu_therm"],
+            "Coefficient": ["0.177", "-0.035", "0.125", "0.529", "0.160", "-0.210", "0.186"],
+            "Offset": 1045,
+            "HotThreshold": ["NAN", 41, 46, 48, 51, "NAN", "NAN"],
+            "HotHysteresis": [0, 1.0, 0.5, 1.0, 1.0, 0, 0],
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "SendCallback": true,
+            "PIDInfo": {
+                "K_Po": ["NAN", "NAN", 1000, "NAN", "NAN", "NAN", "NAN"],
+                "K_Pu": ["NAN", "NAN", 960, "NAN", "NAN", "NAN", "NAN"],
+                "K_Io": ["NAN", "NAN", 20, "NAN", "NAN", "NAN", "NAN"],
+                "K_Iu": ["NAN", "NAN", 20, "NAN", "NAN", "NAN", "NAN"],
+                "K_D": ["NAN", "NAN", 0, "NAN", "NAN", "NAN", "NAN"],
+                "I_Max": ["NAN", "NAN", 100, "NAN", "NAN", "NAN", "NAN"],
+                "MaxAllocPower": ["NAN", "NAN", 8100, "NAN", "NAN", "NAN", "NAN"],
+                "MinAllocPower": ["NAN", "NAN", 1800, "NAN", "NAN", "NAN", "NAN"],
+                "S_Power": ["NAN", "NAN", 3600, "NAN", "NAN", "NAN", "NAN"],
+                "I_Cutoff": ["NAN", "NAN", 2.0, "NAN", "NAN", "NAN", "NAN"]
+            },
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "cpu-cluster1",
+                    "CdevWeightForPID": ["NAN", 0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
+                    "CdevCeiling": [0, 12, 12, 12, 14, 14, 14],
+                    "LimitInfo": [0, 0, 0, 12, 14, 14, 14]
+                },
+                {
+                    "CdevRequest": "cpu-cluster2",
+                    "CdevWeightForPID": ["NAN", 0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+                    "CdevCeiling": [0, 14, 14, 14, 16, 16, 16],
+                    "LimitInfo": [0, 0, 0, 14, 16, 16, 16]
+                }
+            ],
+            "LogLevel": 1
+        },
+        {
+            "Name": "VIRTUAL-SKIN-GPU",
+            "Type": "UNKNOWN",
+            "Hidden": true,
+            "VirtualSensor": true,
+            "Formula": "WEIGHTED_AVG",
+            "Combination": ["VIRTUAL-SKIN"],
+            "Coefficient": ["1.0"],
+            "HotThreshold": ["NAN", "NAN", "NAN", 48, 51, "NAN", "NAN"],
+            "HotHysteresis": [0, 0, 0, 1.0, 1.0, 0, 0],
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "gpu",
+                    "LimitInfo": [0, 0, 0, 2, 4, 4, 4]
+                }
+            ],
+            "LogLevel": 1
+        },
+        {
+            "Name": "VIRTUAL-SKIN-CHARGE",
+            "Type": "UNKNOWN",
+            "Hidden": true,
+            "VirtualSensor": true,
+            "Formula": "WEIGHTED_AVG",
+            "Combination": ["VIRTUAL-SKIN"],
+            "Coefficient": ["1.0"],
+            "HotThreshold": ["NAN", 36.3, 37.6, 38.8, 39.6, 41.2, "NAN"],
+            "HotHysteresis": [0, 1.3, 1.2, 1.0, 0.6, 1.4, 0],
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "battery",
+                    "LimitInfo": [0, 1, 3, 4, 5, 7, 7]
+                }
+            ],
+            "LogLevel": 1
+        },
+        {
+            "Name": "VIRTUAL-SKIN-CHARGE-HOT",
+            "Type": "UNKNOWN",
+            "Hidden": true,
+            "VirtualSensor": true,
+            "Formula": "WEIGHTED_AVG",
+            "Combination": ["VIRTUAL-SKIN"],
+            "Coefficient": ["1.0"],
+            "HotThreshold": ["NAN", 42.5, 44, 45, "NAN", "NAN", "NAN"],
+            "HotHysteresis": [0, 1.0, 1, 0.8, 0, 0, 0],
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "battery",
+                    "LimitInfo": [0, 8, 11, 15, 15, 15, 15]
+                }
+            ],
+            "LogLevel": 1
+        },
+        {
+            "Name": "VIRTUAL-SKIN-CHARGE-SCREEN-ON",
+            "Type": "UNKNOWN",
+            "Hidden": true,
+            "VirtualSensor": true,
+            "Formula": "WEIGHTED_AVG",
+            "Combination": ["VIRTUAL-SKIN", "screen-on"],
+            "Coefficient": ["1.0", "100000"],
+            "Offset": -100000,
+            "HotThreshold": ["NAN", 34, 36.3, 37.6, 39.6, 44, "NAN"],
+            "HotHysteresis": [0, 2, 1.3, 1.2, 0.6, 1, 0],
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "battery",
+                    "LimitInfo": [0, 7, 8, 10, 13, 14, 14]
+                }
+            ],
+            "LogLevel": 1
+        },
+        {
+            "Name": "screen-on",
+            "Type": "UNKNOWN",
+            "Hidden": true,
+            "TempPathType": "DEVICE_PROPERTY",
+            "TempPath": "vendor.thermal.screen_on",
+            "Multiplier": 1
+        },
+        {
+            "Name": "battery",
+            "Type": "BATTERY",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "pa_therm0",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "pa_therm1",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "quiet_therm",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "charger_therm0",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "wifi_therm",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "cpu_therm",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.001,
+            "Hidden": true
+        },
+        {
+            "Name": "cpu-0-0",
+            "Type": "CPU",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "cpu-0-1",
+            "Type": "CPU",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "cpu-0-2",
+            "Type": "CPU",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "cpu-0-3",
+            "Type": "CPU",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "cpu-1-0",
+            "Type": "CPU",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "cpu-1-2",
+            "Type": "CPU",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "cpu-1-4",
+            "Type": "CPU",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "cpu-1-6",
+            "Type": "CPU",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "gpuss-0",
+            "Type": "GPU",
+            "Multiplier": 0.001
+        },
+        {
+            "Name": "gpuss-1",
+            "Type": "GPU",
+            "Multiplier": 0.001
+        }
+    ],
+    "CoolingDevices": [
+        {
+            "Name": "cpu-cluster1",
+            "Type": "CPU",
+            "State2Power": [3562, 3172, 2967, 2711, 2513, 2354, 2145, 1959, 1836, 1673, 1632, 1474, 1313, 1259, 1176, 1063, 981]
+        },
+        {
+            "Name": "cpu-cluster2",
+            "Type": "CPU",
+            "State2Power": [2419, 2374, 2149, 1898, 1719, 1573, 1533, 1315, 1124, 984, 889, 804, 723, 639, 582, 537, 478, 429, 419]
+        },
+        {
+            "Name": "gpu",
+            "Type": "GPU"
+        },
+        {
+            "Name": "battery",
+            "Type": "BATTERY"
+        }
+    ]
+}

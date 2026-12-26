@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-import /vendor/etc/init/hw/init.mi_thermald.rc
 import /vendor/etc/init/hw/init.batterysecret.rc
 
 on fs
@@ -40,11 +39,6 @@ on boot
     chown radio radio /dev/smd8
     mkdir /data/vendor/modem 0777 radio radio
 
-    chown system system /sys/class/thermal/thermal_message/sconfig
-    chown system system /sys/class/thermal/thermal_message/charger_temp
-    chown system system /sys/class/thermal/thermal_message/board_sensor_temp_comp
-    chown system system /sys/class/thermal/thermal_message/cpu_nolimit_temp
-    chown system system /sys/class/thermal/thermal_message/balance_mode
     chown cameraserver cameraserver /sys/class/thermal/thermal_message/flash_state
 
     # Create persist for camera calibration data
@@ -92,8 +86,6 @@ on post-fs-data
     # Create the directories used by the Wireless subsystem
     mkdir /data/vendor/mac_addr 0770 system wifi
 
-    mkdir /data/vendor/thermal 0771 root system
-    mkdir /data/vendor/thermal/config 0771 root system
     mkdir /data/vendor/perfspy 0775 camera camera
     chmod 0660 /dev/ir_spi
     chown system system /dev/ir_spi
@@ -132,9 +124,25 @@ on post-fs-data
 on property:vendor.post_boot.parsed=1
     setprop vendor.powerhal.init 1
 
-on property:sys.boot_completed=1
-    # Set thermal mode to mgame
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 20
+# The battery cooling device appears together with the charger power supplies.
+# The thermal HAL and its links need it, so wait before "on boot" starts them.
+on boot
+    wait /sys/class/power_supply/usb/type
+    setprop vendor.thermal.config thermal_info_config.json
+
+on charger
+    wait /sys/class/power_supply/usb/type
+    setprop vendor.thermal.config thermal_info_config_charge.json
+    mkdir /dev/thermal 0750 system system
+    mkdir /dev/thermal/tz-by-name 0750 system system
+    mkdir /dev/thermal/cdev-by-name 0750 system system
+    start vendor.thermal.symlinks
+
+on property:vendor.thermal.link_ready=1
+    chown system system /dev/thermal/cdev-by-name/battery/cur_state
+    chown system system /dev/thermal/cdev-by-name/cpu-cluster1/cur_state
+    chown system system /dev/thermal/cdev-by-name/cpu-cluster2/cur_state
+    chown system system /dev/thermal/cdev-by-name/gpu/cur_state
 
 on property:persist.sys.xtra-daemon.enabled=*
     restart loc_launcher

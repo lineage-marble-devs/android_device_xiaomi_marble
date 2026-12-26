@@ -1,0 +1,21 @@
+//
+// Copyright (C) 2026 zclkkk
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libthermalclient",
+    srcs: ["client.c"],
+    header_libs: [
+        "libThermal_headers",
+        "libcutils_headers",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-unused-parameter",
+    ],
+    compile_multilib: "64",
+    vendor: true,
+}

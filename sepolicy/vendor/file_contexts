@@ -64,12 +64,11 @@
 /dev/stmvl53l5 u:object_r:stmvl53l5_device:s0
 
 # Thermal
-/(vendor|system/vendor)/bin/mi_thermald u:object_r:mi_thermald_exec:s0
-/data/vendor/thermal(/.*)? u:object_r:thermal_data_file:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.pixel u:object_r:hal_thermal_default_exec:s0
+/(vendor|system/vendor)/bin/thermal_symlinks u:object_r:init-thermal-symlinks-sh_exec:s0
+/dev/thermal(/.*)? u:object_r:thermal_link_device:s0
 /sys/class/thermal/thermal_message/flash_state u:object_r:sys_thermal_flash_state:s0
-/sys/class/thermal/thermal_message/wifi_limit u:object_r:sys_thermal_wifi_limit:s0
 /sys/devices/virtual/thermal/thermal_message/flash_state u:object_r:sys_thermal_flash_state:s0
-/sys/devices/virtual/thermal/thermal_message/wifi_limit u:object_r:sys_thermal_wifi_limit:s0
 
 # Touchscreen
 /dev/xiaomi-touch u:object_r:touchfeature_device:s0

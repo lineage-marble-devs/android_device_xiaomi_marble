@@ -1,0 +1,2 @@
+# Tell the thermal HAL whether the screen is on
+set_prop(hal_power_default, vendor_thermal_prop)
