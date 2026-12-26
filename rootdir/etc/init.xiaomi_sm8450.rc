@@ -12,6 +12,28 @@ on fs
     mkdir /mnt/vendor/persist/audio 0755 system system
     mkdir /mnt/vendor/persist/wlan 0700 system system
 
+on init
+    # Let the threads of SurfaceFlinger that compose frames leave the little
+    # cluster. They join these groups through task_profiles.json, which has to
+    # find them when SurfaceFlinger starts early in "on boot".
+    mkdir /dev/cpuset/surfaceflinger
+    write /dev/cpuset/surfaceflinger/cpus 0-6
+    copy /dev/cpuset/mems /dev/cpuset/surfaceflinger/mems
+    chown system system /dev/cpuset/surfaceflinger
+    chown system system /dev/cpuset/surfaceflinger/tasks
+    chown system system /dev/cpuset/surfaceflinger/cgroup.procs
+    chmod 0775 /dev/cpuset/surfaceflinger
+    chmod 0664 /dev/cpuset/surfaceflinger/tasks
+    chmod 0664 /dev/cpuset/surfaceflinger/cgroup.procs
+
+    # They stay on the little cluster until the power HAL raises uclamp.min
+    mkdir /dev/cpuctl/surfaceflinger
+    chown system system /dev/cpuctl/surfaceflinger
+    chown system system /dev/cpuctl/surfaceflinger/tasks
+    chown system system /dev/cpuctl/surfaceflinger/cgroup.procs
+    chmod 0664 /dev/cpuctl/surfaceflinger/tasks
+    chmod 0664 /dev/cpuctl/surfaceflinger/cgroup.procs
+
 on boot
     # modem
     chmod 0777 /dev/smd8
