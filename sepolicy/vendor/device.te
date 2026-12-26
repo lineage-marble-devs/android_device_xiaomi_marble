@@ -10,5 +10,8 @@ type vendor_fingerprint_device, dev_type;
 # Modem
 type vendor_radio_smd_device, dev_type;
 
+# Thermal
+type thermal_link_device, dev_type;
+
 # Touchscreen
 type touchfeature_device, dev_type;

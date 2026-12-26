@@ -1,0 +1,9 @@
+get_prop(hal_thermal_default, vendor_thermal_prop)
+
+# Looked up once a day. Without it the HAL logs an error on every update.
+allow hal_thermal_default fwk_stats_service:service_manager find;
+
+# Neither is used here. The HAL waits for the power HAL if it is allowed to find
+# it, which would hang it in charger mode, where there is none.
+dontaudit hal_thermal_default hal_power_service:service_manager find;
+dontaudit hal_thermal_default sysfs:dir r_dir_perms;

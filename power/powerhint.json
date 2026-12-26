@@ -111,6 +111,17 @@
             "Values": ["439000000", "220000000"],
             "DefaultIndex": 1,
             "ResetOnInit": true
+        },
+        {
+            "Name": "ThermalScreenOn",
+            "Paths": [
+                "vendor.thermal.VIRTUAL-SKIN-CHARGE.profile",
+                "vendor.thermal.VIRTUAL-SKIN-CHARGE-HOT.profile"
+            ],
+            "Values": ["screen_on", ""],
+            "DefaultIndex": 1,
+            "ResetOnInit": true,
+            "Type": "Property"
         }
     ],
     "Actions": [
@@ -185,6 +196,12 @@
             "Node": "SchedBusyHystEnableCPUs",
             "Duration": 0,
             "Value": "15"
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "ThermalScreenOn",
+            "Duration": 0,
+            "Value": "screen_on"
         },
         {
             "PowerHint": "LAUNCH",
