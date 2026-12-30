@@ -312,5 +312,6 @@
          classes are instantiated in the order of the array. -->
     <string-array translatable="false" name="config_deviceSpecificSystemServices">
         <item>org.lineageos.feas.GameSessionService</item>
+        <item>org.lineageos.settings.service.ColorTransformService</item>
     </string-array>
 </resources>

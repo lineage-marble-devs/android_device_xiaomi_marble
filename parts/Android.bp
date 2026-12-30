@@ -1,0 +1,25 @@
+//
+// Copyright (C) 2026 zclkkk
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "XiaomiParts",
+    srcs: ["src/**/*.kt"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    static_libs: [
+        "androidx.preference_preference",
+        "SettingsLib",
+    ],
+}
+
+java_library {
+    name: "XiaomiPartsService",
+    srcs: ["service/src/**/*.java"],
+    installable: true,
+    system_ext_specific: true,
+    libs: ["services.core"],
+}

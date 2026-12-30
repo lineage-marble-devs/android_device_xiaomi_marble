@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 zclkkk
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/expert_color_title">
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="expert_color_red"
+        android:title="@string/expert_color_red"
+        android:max="255"
+        android:defaultValue="255"
+        app:min="50"
+        app:showSeekBarValue="true"
+        app:updatesContinuously="true" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="expert_color_green"
+        android:title="@string/expert_color_green"
+        android:max="255"
+        android:defaultValue="255"
+        app:min="50"
+        app:showSeekBarValue="true"
+        app:updatesContinuously="true" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="expert_color_blue"
+        android:title="@string/expert_color_blue"
+        android:max="255"
+        android:defaultValue="255"
+        app:min="50"
+        app:showSeekBarValue="true"
+        app:updatesContinuously="true" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="expert_color_hue"
+        android:title="@string/expert_color_hue"
+        android:max="180"
+        android:defaultValue="0"
+        app:min="-180"
+        app:showSeekBarValue="true"
+        app:updatesContinuously="true" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="expert_color_saturation"
+        android:title="@string/expert_color_saturation"
+        android:max="50"
+        android:defaultValue="0"
+        app:min="-50"
+        app:showSeekBarValue="true"
+        app:updatesContinuously="true" />
+
+    <Preference
+        android:key="expert_color_reset"
+        android:title="@string/expert_color_reset"
+        android:persistent="false" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="expert_color_footer"
+        android:title="@string/expert_color_footer"
+        android:selectable="false" />
+</PreferenceScreen>

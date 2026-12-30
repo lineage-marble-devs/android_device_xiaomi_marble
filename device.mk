@@ -310,6 +310,14 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+# Parts
+PRODUCT_PACKAGES += \
+    XiaomiParts \
+    XiaomiPartsService
+
+PRODUCT_SYSTEM_SERVER_JARS_EXTRA += \
+    system_ext:XiaomiPartsService
+
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power-service.lineage-libperfmgr \
