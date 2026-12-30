@@ -313,5 +313,7 @@
     <string-array translatable="false" name="config_deviceSpecificSystemServices">
         <item>org.lineageos.feas.GameSessionService</item>
         <item>org.lineageos.settings.service.ColorTransformService</item>
+        <item>org.lineageos.settings.service.PaperModeService</item>
+        <item>org.lineageos.settings.service.PaperTextureService</item>
     </string-array>
 </resources>

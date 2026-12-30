@@ -7,21 +7,17 @@
 package org.lineageos.settings.service;
 
 import android.content.Context;
-import android.database.ContentObserver;
 import android.opengl.Matrix;
-import android.os.Handler;
-import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Slog;
 
 import com.android.server.DisplayThread;
 import com.android.server.LocalServices;
-import com.android.server.SystemService;
 import com.android.server.display.color.DisplayTransformManager;
 
 /** Applies the color transform of the expert color settings. */
-public class ColorTransformService extends SystemService {
+public class ColorTransformService extends UserSettingsService {
 
     private static final String TAG = "ColorTransformService";
 
@@ -31,49 +27,14 @@ public class ColorTransformService extends SystemService {
     // Below the levels of DisplayTransformManager, to be the last step after Night Light and others
     private static final int LEVEL_COLOR_MATRIX_EXPERT = 50;
 
-    private final Handler mHandler = DisplayThread.getHandler();
-    private int mUserId = UserHandle.USER_NULL;
-
     public ColorTransformService(Context context) {
-        super(context);
+        super(context, DisplayThread.getHandler(), SETTING);
     }
 
     @Override
-    public void onStart() {
-        getContext().getContentResolver().registerContentObserver(
-                Settings.Secure.getUriFor(SETTING), false /* notifyForDescendants */,
-                new ContentObserver(mHandler) {
-                    @Override
-                    public void onChange(boolean selfChange) {
-                        update();
-                    }
-                }, UserHandle.USER_ALL);
-    }
-
-    @Override
-    public void onUserStarting(TargetUser user) {
-        mHandler.post(() -> {
-            if (mUserId == UserHandle.USER_NULL) {
-                mUserId = user.getUserIdentifier();
-                update();
-            }
-        });
-    }
-
-    @Override
-    public void onUserSwitching(TargetUser from, TargetUser to) {
-        mHandler.post(() -> {
-            mUserId = to.getUserIdentifier();
-            update();
-        });
-    }
-
-    private void update() {
-        if (mUserId == UserHandle.USER_NULL) {
-            return;
-        }
+    void update(int userId) {
         final String setting = Settings.Secure.getStringForUser(
-                getContext().getContentResolver(), SETTING, mUserId);
+                getContext().getContentResolver(), SETTING, userId);
         LocalServices.getService(DisplayTransformManager.class).setColorMatrix(
                 LEVEL_COLOR_MATRIX_EXPERT, parse(setting));
     }

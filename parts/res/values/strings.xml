@@ -17,4 +17,13 @@
     <string name="expert_color_saturation">Saturation</string>
     <string name="expert_color_reset">Reset to defaults</string>
     <string name="expert_color_footer">These settings apply on top of the selected color mode.</string>
+
+    <!-- Paper mode -->
+    <string name="paper_mode_title">Paper mode</string>
+    <string name="paper_mode_summary">Pale colors and paper texture for long reading</string>
+    <string name="paper_mode_enable">Use paper mode</string>
+    <string name="paper_mode_pale_colors">Pale colors</string>
+    <string name="paper_mode_texture">Paper texture</string>
+    <string name="paper_mode_texture_summary">Not shown with the dark theme</string>
+    <string name="paper_mode_footer">For black and white, turn on Reading mode as well. Night Light adds a warmer tone.</string>
 </resources>

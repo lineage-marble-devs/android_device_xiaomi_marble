@@ -17,4 +17,13 @@
     <string name="expert_color_saturation">饱和度</string>
     <string name="expert_color_reset">恢复默认设置</string>
     <string name="expert_color_footer">这些设置会叠加在所选的颜色模式上。</string>
+
+    <!-- Paper mode -->
+    <string name="paper_mode_title">纸张模式</string>
+    <string name="paper_mode_summary">淡化颜色、增加纸张质感，适合长时间阅读</string>
+    <string name="paper_mode_enable">使用纸张模式</string>
+    <string name="paper_mode_pale_colors">淡彩</string>
+    <string name="paper_mode_texture">纸感</string>
+    <string name="paper_mode_texture_summary">深色主题下不显示</string>
+    <string name="paper_mode_footer">想要黑白效果，可以同时打开“阅读模式”；想要暖色，可以同时打开“夜间光效”。</string>
 </resources>
