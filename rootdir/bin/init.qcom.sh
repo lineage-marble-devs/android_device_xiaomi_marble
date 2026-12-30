@@ -39,23 +39,31 @@ esac
 #
 # Make modem config folder and copy firmware config to that folder for RIL
 #
-if [ -f /data/vendor/modem_config/ver_info.txt ]; then
-    prev_version_info=`cat /data/vendor/modem_config/ver_info.txt`
-else
-    prev_version_info=""
-fi
+modem_config_src=/vendor/firmware_mnt/image/modem_pr/mcfg/configs
+modem_config_dst=/data/vendor/modem_config
+version_file=mbn_build_utc.txt
 
-cur_version_info=`cat /vendor/firmware_mnt/verinfo/ver_info.txt`
-if [ ! -f /vendor/firmware_mnt/verinfo/ver_info.txt -o "$prev_version_info" != "$cur_version_info" ]; then
+prev_version_info=`cat $modem_config_dst/$version_file`
+cur_version_info=`cat $modem_config_src/$version_file`
+if [ -z "$cur_version_info" -o "$prev_version_info" != "$cur_version_info" ]; then
     # add W for group recursively before delete
-    chmod g+w -R /data/vendor/modem_config/*
-    rm -rf /data/vendor/modem_config/*
+    chmod g+w -R $modem_config_dst/*
+    rm -rf $modem_config_dst/*
     # preserve the read only mode for all subdir and files
-    cp --preserve=m -dr /vendor/firmware_mnt/image/modem_pr/mcfg/configs/* /data/vendor/modem_config
-    cp --preserve=m -d /vendor/firmware_mnt/verinfo/ver_info.txt /data/vendor/modem_config/
-    cp --preserve=m -d /vendor/firmware_mnt/image/modem_pr/mbn_ota.txt /data/vendor/modem_config/
+    copied=1
+    for config in $modem_config_src/*; do
+        if [ "$config" != "$modem_config_src/$version_file" ]; then
+            cp --preserve=m -dr $config $modem_config_dst || copied=0
+        fi
+    done
     # the group must be root, otherwise this script could not add "W" for group recursively
-    chown -hR radio.root /data/vendor/modem_config/*
+    chown -hR radio.root $modem_config_dst/*
+    # the version marks a complete copy, so it has to reach the storage last
+    if [ $copied -eq 1 ]; then
+        sync
+        cp --preserve=m -d $modem_config_src/$version_file $modem_config_dst
+        chown radio.root $modem_config_dst/$version_file
+    fi
 fi
 chmod g-w /data/vendor/modem_config
 setprop ro.vendor.ril.mbn_copy_completed 1
