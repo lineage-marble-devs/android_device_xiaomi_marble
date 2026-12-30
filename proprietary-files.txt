@@ -871,11 +871,7 @@ vendor/firmware/CAMERA_ICP.b18
 vendor/firmware/CAMERA_ICP.b19
 vendor/firmware/CAMERA_ICP.b20
 vendor/firmware/CAMERA_ICP.b21
-vendor/firmware/CAMERA_ICP.elf
-vendor/firmware/CAMERA_ICP.mbn
 vendor/firmware/CAMERA_ICP.mdt
-vendor/firmware/CAMERA_ICP_170.elf
-vendor/firmware/CAMERA_ICP_480.elf
 
 # Camera sensors
 vendor/lib64/camera/com.qti.actuator.marble_ofilm_ov64b40_gt9764_wide_actuator.so
@@ -1000,28 +996,6 @@ vendor/lib64/libscveObjectTracker_stub.so
 vendor/lib64/libvideoutils.so
 
 # Computer vision firmware
-vendor/firmware/evass-lt-21.b00
-vendor/firmware/evass-lt-21.b01
-vendor/firmware/evass-lt-21.b02
-vendor/firmware/evass-lt-21.b03
-vendor/firmware/evass-lt-21.b04
-vendor/firmware/evass-lt-21.b05
-vendor/firmware/evass-lt-21.b06
-vendor/firmware/evass-lt-21.b07
-vendor/firmware/evass-lt-21.b08
-vendor/firmware/evass-lt-21.b09
-vendor/firmware/evass-lt-21.b10
-vendor/firmware/evass-lt-21.b11
-vendor/firmware/evass-lt-21.b12
-vendor/firmware/evass-lt-21.b13
-vendor/firmware/evass-lt-21.b14
-vendor/firmware/evass-lt-21.b15
-vendor/firmware/evass-lt-21.b16
-vendor/firmware/evass-lt-21.b17
-vendor/firmware/evass-lt-21.b18
-vendor/firmware/evass-lt-21.b19
-vendor/firmware/evass-lt-21.mbn
-vendor/firmware/evass-lt-21.mdt
 vendor/firmware/evass.b00
 vendor/firmware/evass.b01
 vendor/firmware/evass.b02
@@ -1042,7 +1016,6 @@ vendor/firmware/evass.b16
 vendor/firmware/evass.b17
 vendor/firmware/evass.b18
 vendor/firmware/evass.b19
-vendor/firmware/evass.mbn
 vendor/firmware/evass.mdt
 vendor/firmware/evautil64.b00
 vendor/firmware/evautil64.b01
@@ -1261,14 +1234,10 @@ vendor/lib64/vendor.qti.gnss-V5-ndk.so|4854ea8bf89c800f72ee9d7d25fc94c61d2bff4f
 vendor/lib64/vendor.qti.gnss-service.so|f27f0dbdd9f638ea9207ad05933b1c42e7e6a922
 
 # Graphics (Adreno firmware)
-vendor/firmware/a660_sqe.fw
-vendor/firmware/a662_gmu.bin
 vendor/firmware/a730_sqe.fw
 vendor/firmware/a730_zap.b00
 vendor/firmware/a730_zap.b01
 vendor/firmware/a730_zap.b02
-vendor/firmware/a730_zap.elf
-vendor/firmware/a730_zap.mbn
 vendor/firmware/a730_zap.mdt
 vendor/firmware/gmu_gen70000.bin
 
@@ -1965,20 +1934,7 @@ vendor/lib64/vendor.qti.hardware.vpp@1.3.so
 vendor/lib64/vendor.qti.hardware.vpp@2.0.so
 
 # VPU firmware
-vendor/firmware/vpu20_4v.b00
-vendor/firmware/vpu20_4v.b01
-vendor/firmware/vpu20_4v.b02
-vendor/firmware/vpu20_4v.b03
-vendor/firmware/vpu20_4v.b04
-vendor/firmware/vpu20_4v.b05
-vendor/firmware/vpu20_4v.b06
-vendor/firmware/vpu20_4v.b07
-vendor/firmware/vpu20_4v.b08
-vendor/firmware/vpu20_4v.b09
-vendor/firmware/vpu20_4v.b18
-vendor/firmware/vpu20_4v.b19
 vendor/firmware/vpu20_4v.mbn
-vendor/firmware/vpu20_4v.mdt
 
 # Widevine DRM
 vendor/bin/hw/android.hardware.drm@1.4-service.widevine
