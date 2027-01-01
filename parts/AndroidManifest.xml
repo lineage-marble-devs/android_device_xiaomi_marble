@@ -55,6 +55,33 @@
                 android:resource="@string/paper_mode_summary" />
         </activity>
 
+        <activity
+            android:name=".sound.DolbyActivity"
+            android:exported="true"
+            android:label="@string/dolby_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <!-- The equalizer button of music apps -->
+            <intent-filter>
+                <action android:name="android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="audio_category" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/dolby_summary" />
+        </activity>
+
+        <activity
+            android:name=".sound.DolbyEqualizerActivity"
+            android:label="@string/dolby_equalizer" />
+
         <service
             android:name=".display.PaperModeTileService"
             android:exported="true"

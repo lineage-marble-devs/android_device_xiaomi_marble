@@ -6,4 +6,6 @@
 
 package org.lineageos.settings.display
 
+import org.lineageos.settings.SingleFragmentActivity
+
 class ExpertColorActivity : SingleFragmentActivity(::ExpertColorFragment)

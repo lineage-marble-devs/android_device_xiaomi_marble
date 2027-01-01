@@ -32,9 +32,7 @@ abstract class UserSettingsService extends SystemService {
         final ContentObserver observer = new ContentObserver(mHandler) {
             @Override
             public void onChange(boolean selfChange) {
-                if (mUserId != UserHandle.USER_NULL) {
-                    update(mUserId);
-                }
+                refresh();
             }
         };
         for (String setting : mSettings) {
@@ -60,6 +58,13 @@ abstract class UserSettingsService extends SystemService {
             mUserId = to.getUserIdentifier();
             update(mUserId);
         });
+    }
+
+    /** Applies the settings of the current user again. Must be called on the handler. */
+    final void refresh() {
+        if (mUserId != UserHandle.USER_NULL) {
+            update(mUserId);
+        }
     }
 
     /** Reads the settings of the user and applies them. Runs on the handler. */

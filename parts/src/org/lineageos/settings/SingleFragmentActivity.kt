@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.settings.display
+package org.lineageos.settings
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment

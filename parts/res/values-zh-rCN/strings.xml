@@ -26,4 +26,37 @@
     <string name="paper_mode_texture">纸感</string>
     <string name="paper_mode_texture_summary">深色主题下不显示</string>
     <string name="paper_mode_footer">想要黑白效果，可以同时打开“阅读模式”；想要暖色，可以同时打开“夜间光效”。</string>
+
+    <!-- Dolby Audio -->
+    <string name="dolby_title">杜比音效</string>
+    <string name="dolby_summary">音效模式、环绕声和均衡器</string>
+    <string name="dolby_enable">使用杜比音效</string>
+    <string name="dolby_speaker">扬声器</string>
+    <string name="dolby_headphones">耳机</string>
+    <string name="dolby_profile">模式</string>
+    <string name="dolby_profile_dynamic">动态</string>
+    <string name="dolby_profile_movie">电影</string>
+    <string name="dolby_profile_music">音乐</string>
+    <string name="dolby_profile_voice">语音</string>
+    <string name="dolby_surround">环绕声</string>
+    <string name="dolby_surround_summary">让声场更宽</string>
+    <string name="dolby_dialogue">对白增强</string>
+    <string name="dolby_dialogue_summary">让人声更突出</string>
+    <string name="dolby_leveler">音量均衡</string>
+    <string name="dolby_leveler_summary">减小不同内容之间的音量差别</string>
+    <string name="dolby_curve">音色</string>
+    <string name="dolby_curve_off">关闭</string>
+    <string name="dolby_curve_balanced">均衡</string>
+    <string name="dolby_curve_detailed">清晰</string>
+    <string name="dolby_curve_warm">温暖</string>
+    <string name="dolby_equalizer">均衡器</string>
+    <string name="dolby_equalizer_title">均衡器（%1$s）</string>
+    <string name="dolby_preset">预设</string>
+    <string name="dolby_preset_flat">平直</string>
+    <string name="dolby_preset_bass">增强低音</string>
+    <string name="dolby_preset_vocal">人声</string>
+    <string name="dolby_preset_treble">增强高音</string>
+    <string name="dolby_preset_loudness">响度</string>
+    <string name="dolby_preset_custom">自定义</string>
+    <string name="dolby_footer">选择模式后会换成该模式的设置，之后可以再单独调整。使用 LHDC 或 Opus 编码的蓝牙耳机不受影响。</string>
 </resources>

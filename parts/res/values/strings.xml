@@ -26,4 +26,39 @@
     <string name="paper_mode_texture">Paper texture</string>
     <string name="paper_mode_texture_summary">Not shown with the dark theme</string>
     <string name="paper_mode_footer">For black and white, turn on Reading mode as well. Night Light adds a warmer tone.</string>
+
+    <!-- Dolby Audio -->
+    <string name="dolby_title">Dolby Audio</string>
+    <string name="dolby_summary">Sound profiles, surround and equalizer</string>
+    <string name="dolby_enable">Use Dolby Audio</string>
+    <string name="dolby_speaker">Speaker</string>
+    <string name="dolby_headphones">Headphones</string>
+    <string name="dolby_profile">Profile</string>
+    <string name="dolby_profile_dynamic">Dynamic</string>
+    <string name="dolby_profile_movie">Movie</string>
+    <string name="dolby_profile_music">Music</string>
+    <string name="dolby_profile_voice">Voice</string>
+    <string name="dolby_surround">Surround sound</string>
+    <string name="dolby_surround_summary">Makes the sound wider</string>
+    <string name="dolby_dialogue">Clearer dialogue</string>
+    <string name="dolby_dialogue_summary">Raises voices above other sounds</string>
+    <string name="dolby_leveler">Even volume</string>
+    <string name="dolby_leveler_summary">Makes quiet and loud parts more alike</string>
+    <string name="dolby_curve">Tone</string>
+    <string name="dolby_curve_off">Off</string>
+    <string name="dolby_curve_balanced">Balanced</string>
+    <string name="dolby_curve_detailed">Detailed</string>
+    <string name="dolby_curve_warm">Warm</string>
+    <string name="dolby_equalizer">Equalizer</string>
+    <string name="dolby_equalizer_title">Equalizer (%1$s)</string>
+    <string name="dolby_preset">Preset</string>
+    <string name="dolby_preset_flat">Flat</string>
+    <string name="dolby_preset_bass">More bass</string>
+    <string name="dolby_preset_vocal">Vocals</string>
+    <string name="dolby_preset_treble">More treble</string>
+    <string name="dolby_preset_loudness">Loudness</string>
+    <string name="dolby_preset_custom">Custom</string>
+    <string name="dolby_frequency_hz">%1$d Hz</string>
+    <string name="dolby_frequency_khz">%1$d kHz</string>
+    <string name="dolby_footer">A profile brings its own settings, which you can change afterwards. Bluetooth headphones that use LHDC or Opus are not affected.</string>
 </resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 zclkkk
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- In the order of DolbySettings.Profile -->
+    <string-array name="dolby_profile_entries">
+        <item>@string/dolby_profile_dynamic</item>
+        <item>@string/dolby_profile_movie</item>
+        <item>@string/dolby_profile_music</item>
+        <item>@string/dolby_profile_voice</item>
+    </string-array>
+    <string-array name="dolby_profile_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <!-- In the order of DolbySettings.Curve -->
+    <string-array name="dolby_curve_entries">
+        <item>@string/dolby_curve_off</item>
+        <item>@string/dolby_curve_balanced</item>
+        <item>@string/dolby_curve_detailed</item>
+        <item>@string/dolby_curve_warm</item>
+    </string-array>
+    <string-array name="dolby_curve_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+</resources>

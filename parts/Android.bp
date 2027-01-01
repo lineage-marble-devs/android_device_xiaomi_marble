@@ -6,10 +6,18 @@
 
 android_app {
     name: "XiaomiParts",
-    srcs: ["src/**/*.kt"],
+    srcs: [
+        "common/src/**/*.java",
+        "src/**/*.kt",
+    ],
     certificate: "platform",
     platform_apis: true,
     system_ext_specific: true,
+    // Their equalizers would work on top of the one in the Dolby settings.
+    overrides: [
+        "AudioFX",
+        "MusicFX",
+    ],
     static_libs: [
         "androidx.preference_preference",
         "SettingsLib",
@@ -18,7 +26,10 @@ android_app {
 
 java_library {
     name: "XiaomiPartsService",
-    srcs: ["service/src/**/*.java"],
+    srcs: [
+        "common/src/**/*.java",
+        "service/src/**/*.java",
+    ],
     installable: true,
     system_ext_specific: true,
     libs: ["services.core"],

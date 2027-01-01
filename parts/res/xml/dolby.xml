@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 zclkkk
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/dolby_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="dolby_enabled"
+        android:title="@string/dolby_enable"
+        android:persistent="false" />
+
+    <PreferenceCategory
+        android:key="speaker"
+        android:title="@string/dolby_speaker"
+        android:dependency="dolby_enabled">
+
+        <ListPreference
+            android:key="speaker_profile"
+            android:title="@string/dolby_profile"
+            android:entries="@array/dolby_profile_entries"
+            android:entryValues="@array/dolby_profile_values"
+            android:persistent="false"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:key="speaker_surround"
+            android:title="@string/dolby_surround"
+            android:summary="@string/dolby_surround_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="speaker_dialogue"
+            android:title="@string/dolby_dialogue"
+            android:summary="@string/dolby_dialogue_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="speaker_leveler"
+            android:title="@string/dolby_leveler"
+            android:summary="@string/dolby_leveler_summary"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="speaker_curve"
+            android:title="@string/dolby_curve"
+            android:entries="@array/dolby_curve_entries"
+            android:entryValues="@array/dolby_curve_values"
+            android:persistent="false"
+            app:useSimpleSummaryProvider="true" />
+
+        <Preference
+            android:key="speaker_equalizer"
+            android:title="@string/dolby_equalizer"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="headphones"
+        android:title="@string/dolby_headphones"
+        android:dependency="dolby_enabled">
+
+        <ListPreference
+            android:key="headphones_profile"
+            android:title="@string/dolby_profile"
+            android:entries="@array/dolby_profile_entries"
+            android:entryValues="@array/dolby_profile_values"
+            android:persistent="false"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:key="headphones_surround"
+            android:title="@string/dolby_surround"
+            android:summary="@string/dolby_surround_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="headphones_dialogue"
+            android:title="@string/dolby_dialogue"
+            android:summary="@string/dolby_dialogue_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="headphones_leveler"
+            android:title="@string/dolby_leveler"
+            android:summary="@string/dolby_leveler_summary"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="headphones_curve"
+            android:title="@string/dolby_curve"
+            android:entries="@array/dolby_curve_entries"
+            android:entryValues="@array/dolby_curve_values"
+            android:persistent="false"
+            app:useSimpleSummaryProvider="true" />
+
+        <Preference
+            android:key="headphones_equalizer"
+            android:title="@string/dolby_equalizer"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="dolby_footer"
+        android:title="@string/dolby_footer"
+        android:selectable="false" />
+</PreferenceScreen>

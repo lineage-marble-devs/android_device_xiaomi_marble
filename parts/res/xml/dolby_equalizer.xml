@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 zclkkk
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/dolby_equalizer">
+
+    <ListPreference
+        android:key="preset"
+        android:title="@string/dolby_preset"
+        android:persistent="false" />
+</PreferenceScreen>
